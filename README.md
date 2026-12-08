@@ -3,6 +3,7 @@
 A modmenu i made with imgui and an imgui bepinex injector
 its simaller to lstwoMODS but does not use IPC.
 
+NOTE: this is still WIP and is being worked. on some bugs may still exist
 ## Mods
 ### Movment
 - Change Player Speed
