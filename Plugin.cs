@@ -37,11 +37,11 @@ public class Plugin : BaseUnityPlugin
 
     public static ConfigEntry<bool> configEntry;
 
-    public const string version = "1.0.0";
+    public const string version = "1.0";
 
-    private static string versionUrl = "https://github.com/vninq/updatersomethingidk/raw/main/version.txt";
+    private static string versionUrl = "https://raw.githubusercontent.com/vninq/DawnModslol-WobblyLife/master/AutoUpdater/version.json";
 
-    private const string dllDownload = "https://github.com/vninq/updatersomethingidk/raw/main/AutoUpdater/DawnMods.dll";
+    private const string dllDownload = "https://raw.githubusercontent.com/vninq/DawnModslol-WobblyLife/master/AutoUpdater/DawnMods.dll";
 
     public static bool isChecking = false;
 
