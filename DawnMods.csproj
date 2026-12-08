@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>DawnMods</AssemblyName>
+    <Description>A modmenu with lots of features!</Description>
+    <Version>1.0.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>preview</LangVersion>
+    <RootNamespace>DawnMods</RootNamespace>
+  </PropertyGroup>
+  
+  <ItemGroup>
+	  <Reference Include="ImGui.NET">
+		  <HintPath>lib/ImGui.NET.dll</HintPath>
+		  <Private>false</Private>
+	  </Reference>
+    <Reference Include="DearImGuiInjection">
+		  <HintPath>lib/DearImGuiInjection.dll</HintPath>
+	  </Reference>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" />
+    <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" />
+    <PackageReference Include="WobblyLife.GameLibs" Version="1.1.0" />
+	<!--<PackageReference Include="DearImGuiInjection" Version="1.0.0.1" /> -->
+  </ItemGroup>
+  
+  <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+  </ItemGroup>
+  
+</Project>
