@@ -65,7 +65,7 @@ NOTE: this is still WIP and is being worked. on some bugs may still exist
 ### If the Mod/Modmenu Stops Working
 #### Try the following
 1. Make Sure the DawnMods.dll is in the Folder With its Dependencies
-2. Join The [Discord](discord.gg/C4jfjBmvWQ)  <s>for updates and support.</s>  uhh
+2. Join The [Discord](https://discord.gg/C4jfjBmvWQ)  <s>for updates and support.</s>  uhh
 
 ## Credits
 [CLICKB4IT](https://github.com/CLICKB4IT) Misc help with code

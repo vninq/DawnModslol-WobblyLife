@@ -16,7 +16,7 @@ namespace DawnMods.DawnUI
         public static float _disabledalpha = 1.0f;
         public static float _framebordersize = 0.0f;
         public static float _windowrounding = 3.0f;
-        public static float _windowbordersize = 1.0f;
+        public static float _windowbordersize = 0.0f;
 
         public static void DrawStyle()
         {
@@ -52,29 +52,25 @@ namespace DawnMods.DawnUI
                     style.FrameRounding = _framerounding;
                 }
 
-                if (ImGui.DragFloat("Disabled Alpha", ref _disabledalpha, 0.1f)) { style.DisabledAlpha = _disabledalpha; }
+                if (ImGui.DragFloat("Disabled Alpha", ref _disabledalpha, 0.1f)) 
+                { 
+                    style.DisabledAlpha = _disabledalpha; 
+                }
 
                 if (ImGui.DragFloat("Frame Border Size", ref _framebordersize))
                 {
                     style.FrameBorderSize = _framebordersize;
                 }
 
-                if (ImGui.DragFloat("Window Rounding", ref _windowrounding, 0.1f)) { style.WindowRounding= _windowrounding; }
-
-                if (ImGui.DragFloat("Window Border Size", ref _windowbordersize)) { style.WindowBorderSize = _windowbordersize;}
-
-                if (ImGui.Button("Reset All"))
-                {
-                    _framerounding = 1.0f;
-                    _alpha = 1.0f;
-                    _disabledalpha = 1.0f;
-                    _framebordersize = 1.0f;
-                    _windowrounding = 1.0f;
-                    _windowbordersize = 1.0f;
+                if (ImGui.DragFloat("Window Rounding", ref _windowrounding, 0.1f)) 
+                { 
+                    style.WindowRounding= _windowrounding; 
                 }
 
-                //if (ImGui.Button("Save config")) { }
-                // if (ImGui.Button("Save to a file")) { }
+                if (ImGui.DragFloat("Window Border Size", ref _windowbordersize)) 
+                { 
+                    style.WindowBorderSize = _windowbordersize;
+                }
             }
 
             if (ImGui.CollapsingHeader("Settings"))
