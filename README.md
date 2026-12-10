@@ -10,12 +10,11 @@ some bugs may still exist
 - Change Player Speed
 - Change Player Jump Height
 - Noclip
-- Infinite Jump (being fixed)
+- Infinite Jump
 
 ### Player
 - Change Player Name
 - Kill Player
-- Respawn Player
 - Disable Drowning (for the selected player)
 
 ### Ragdoll
