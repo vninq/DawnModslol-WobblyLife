@@ -39,7 +39,7 @@ public class Plugin : BaseUnityPlugin
 
     public const string version = "1.0.2";
 
-    private static string versionUrl = "https://raw.githubusercontent.com/vninq/DawnModslol-WobblyLife/master/AutoUpdater/version.json";
+    private static string versionUrl = "https://raw.githubusercontent.com/vninq/DawnModslol-WobblyLife/master/AutoUpdater/version.txt";
 
     private const string dllDownload = "https://raw.githubusercontent.com/vninq/DawnModslol-WobblyLife/master/AutoUpdater/DawnMods.dll";
 
