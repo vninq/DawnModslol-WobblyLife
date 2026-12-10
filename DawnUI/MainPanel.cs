@@ -13,7 +13,7 @@ namespace DawnMods.DawnUI
 {
     public class MainPanel : MonoBehaviour
     {
-        public bool showByDefault = false;
+        public static bool showByDefault = false;
 
         public static bool shouldPlayEffect = true;
 
@@ -63,23 +63,24 @@ namespace DawnMods.DawnUI
                     Cursor.lockState = CursorLockMode.None;
                     Cursor.visible = true;
 
-                    inputManager.DisableGameplayCameraInput(this);
-                    inputManager.DisableGameplayInput(this);
-                    inputManager.DisableInteratorInput(this);
-                    inputManager.DisablePlayerTransformInput(this);
-                    inputManager.DisableUIInput(this);
+                    inputManager?.DisableGameplayCameraInput(this);
+                    inputManager?.DisableGameplayInput(this);
+                    inputManager?.DisableInteratorInput(this);
+                    inputManager?.DisablePlayerTransformInput(this);
+                    inputManager?.DisableUIInput(this);
                 }
                 else
                 {
                     Cursor.lockState = CursorLockMode.Locked;
                     Cursor.visible = false;
 
-                    inputManager.EnableGameplayCameraInput(this);
-                    inputManager.EnableInteratorInput(this);
-                    inputManager.EnableUIInput(this);
-                    inputManager.EnableGameplayInput(this);
-                    inputManager.EnablePlayerTransformInput(this);
+                    inputManager?.EnableGameplayCameraInput(this);
+                    inputManager?.EnableInteratorInput(this);
+                    inputManager?.EnableUIInput(this);
+                    inputManager?.EnableGameplayInput(this);
+                    inputManager?.EnablePlayerTransformInput(this);
                 }
+                StyleEditorUI.refresh();
             }
 
             ChracterColorMod._Update();
@@ -100,7 +101,7 @@ namespace DawnMods.DawnUI
                 ImGui.DockSpaceOverViewport(ImGui.GetMainViewport(), ImGuiDockNodeFlags.PassthruCentralNode);
                 WindowColorsUI.Apply();
 
-                if (ImGui.Begin("DawnModslol discord.gg/C4jfjBmvWQ"))
+                if (ImGui.Begin("DawnModslol"))
                 {
                     playerControllers.RemoveAll(player => player == null);
 
@@ -115,7 +116,7 @@ namespace DawnMods.DawnUI
                         selectedIndex = Math.Max(0, playerControllers.IndexOf(selectedPlayer));
 
                         string[] names = playerControllers.Select(play => play.GetPlayerName()).ToArray();
-                        if (ImGui.Combo("Player", ref selectedIndex, names, names.Length))
+                        if (ImGui.Combo("Target", ref selectedIndex, names, names.Length))
                         {
                             selectedPlayer = playerControllers[selectedIndex];
                             SetPlayerController(selectedPlayer);
@@ -157,7 +158,8 @@ namespace DawnMods.DawnUI
                         if (ImGui.BeginTabItem("Styles & Settings")) { StyleEditorUI.DrawStyle(); ImGui.EndTabItem(); }
 
                        if (ImGui.BeginTabItem("Spawner")) { ImGui.EndTabItem(); SpawnerUI.DrawSpawner(); }
-
+                        
+                        if (ImGui.BeginTabItem("Environment")) { ImGui.EndTabBar(); Environment.DrawEnviornment(); }
                        // if (ImGui.BeginTabItem("Misc")) { ImGui.EndTabItem(); MiscUI.DrawMiscContent(); }
 
                         ImGui.EndTabBar();
@@ -172,13 +174,6 @@ namespace DawnMods.DawnUI
         private void OnDisable()
         {
             DearImGuiInjection.DearImGuiInjection.Render -= DrawMainPanel;
-        }
-        
-        private void _Action(Action action) { }
-
-        private void _Name(string name) 
-        {
-            for (; ; ) { name = "splamming name"; }
         }
 
         public static void ToggleEffect()

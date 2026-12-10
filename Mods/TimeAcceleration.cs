@@ -3,13 +3,8 @@ using UnityEngine;
 
 namespace DawnMods.Mods;
 
-public class TimeAcceleration : MonoBehaviour
+public class TimeAcceleration
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<TimeAcceleration>();
-    }
-
     private static float Time = 1;
     private static bool pauseCalc = false;
 

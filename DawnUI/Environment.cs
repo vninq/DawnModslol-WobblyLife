@@ -1,21 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using DawnMods.Mods;
+using ImGuiNET;
 using UnityEngine;
 
 namespace DawnMods.DawnUI;
 
 public class Environment : MonoBehaviour
 {
-    private void Awake()
+    public static void DrawEnviornment()
     {
-        Plugin.PluginObject.AddComponent<Environment>();
-
-        Instance = this;
+        SetTimeMod.DrawTime();
     }
-
-    public static Environment Instance { get; private set; }
-    public static string DawnPath { get; private set; }
 }

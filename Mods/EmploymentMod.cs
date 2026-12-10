@@ -7,18 +7,11 @@ namespace DawnMods.Mods;
 
 public class EmploymentMod : MonoBehaviour
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<EmploymentMod>();
-    }
-
     public static int money = 0;
 
     public static int moneySpawned = 2147483647;
 
     public static bool _isAutomaticMoneyEnabled = false;
-
-    public static bool _isSpamEnabledForAll = false;
 
     public static int _money = 0;
 
@@ -39,39 +32,59 @@ public class EmploymentMod : MonoBehaviour
 
             if (ImGui.Button("Spawn")) 
             {
-                if (moneySpawned < 0)
-                {
-                    return;
-                }
-
                 RewardManagerInstance.Instance.ServerReward(PlayerUtils.Controller, RewardType.MoneyBag, moneySpawned);
-
             }
-           
+
+            if (ImGui.Checkbox("Auto Spawn Money", ref _isAutomaticMoneyEnabled)) { }
+            if (ImGui.IsItemHovered())
+            {
+                ImGui.SetTooltip("Warning: May cause the game to crash");
+            }
+
             if (ImGui.Button("Destroy All Money"))
             {
                 MoneyBag[] moneyBags = FindObjectsByType<MoneyBag>(FindObjectsSortMode.None);
 
                 foreach (var moneyBag in moneyBags)
                 {
-                    Destroy(moneyBag.gameObject);
+                    moneyBag.networkObject.Destroy();
                 }
 
                 MainPanel.ToggleEffect();
             }
+
+            ImGui.SeparatorText("Job Related");
+
+            if(ImGui.Button("Complete Job"))
+            {
+                MainPanel.ToggleEffect();
+                PlayerUtils.Employment?.GetActiveJob().ServerJobCompleted();
+            }
+
+            if (ImGui.Button("Fail Job"))
+            {
+                MainPanel.ToggleEffect();
+
+                PlayerUtils.Employment?.GetActiveJob().ServerJobFailed("");
+            }
         }
     }
 
-    public static void AutomaticSpawnMoney(int amount)
+    private static void AutoMoneySpawn()
     {
-        RewardManagerInstance.Instance.ServerReward(PlayerUtils.Controller, RewardType.MoneyBag, amount);
+        RewardManagerInstance.Instance.ServerReward(PlayerUtils.Controller, RewardType.MoneyBag, moneySpawned);
+    }
+
+    private static void AutoMoneyBagUpdate()
+    {
+        AutoMoneySpawn();
     }
 
     private void Update()
     {
-        if (_isAutomaticMoneyEnabled == true)
+        if (_isAutomaticMoneyEnabled)
         {
-            AutomaticSpawnMoney(money);
+            AutoMoneyBagUpdate();
         }
     }
 }

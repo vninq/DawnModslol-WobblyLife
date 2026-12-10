@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace DawnMods.Mods;
 
-public class ChracterColorMod : MonoBehaviour
+public class ChracterColorMod
 {
     public static Action onColorChanged;
 
@@ -21,11 +21,6 @@ public class ChracterColorMod : MonoBehaviour
     public static float _ttd = 0f;
     public static bool _bSt = true;
     public static bool updateWhenChanged = true;
-
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<ChracterColorMod>();
-    }
 
     public static void DrawColor()
     {

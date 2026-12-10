@@ -9,9 +9,7 @@ namespace DawnMods.DawnUI
 {
     public class ServerModsUI : MonoBehaviour
     {
-        public static bool locked = false;
-
-        public static bool bIsOn = false;
+        private static bool bOn = false;
 
         public static void DrawServerContent()
         {
@@ -24,12 +22,19 @@ namespace DawnMods.DawnUI
 
                 if (ImGui.Button("Respawn All Players")) 
                 { 
-                    RespawnAllPlayers(); MainPanel.ToggleEffect();
+                    RespawnAllPlayers(); 
+                    MainPanel.ToggleEffect();
                 }
 
-                //if (ImGui.Checkbox("Kill All Players (automatic)", ref bIsOn))
+                if (ImGui.Button("Kill All Players (1 time)"))
+                {
+                    RespawnAllPlayers(1);
+                }
 
-               // if (ImGui.Button("Reset All")) { ResetAll("Reseting"); }
+                if (ImGui.Checkbox("Kill All Players (Automatic)", ref bOn))
+                {
+
+                }
             }
 
             if (ImGui.CollapsingHeader("Send Announcement")) { AnnouncementMod.DrawAnnouncement(); }
@@ -39,47 +44,36 @@ namespace DawnMods.DawnUI
             ServerMovmentMod.DrawSJn();
         }
 
-        public static void KillAllPlayers()
+        private static void RespawnAllPlayers(float time = 1f)
         {
-            foreach (var playerController in GameInstance.Instance.GetPlayerControllers())
+            try
             {
-                playerController?.GetPlayerCharacter().Kill(1f);
+                if (!GameInstance.InstanceExists) return;
+
+                foreach (var controller in GameInstance.Instance.GetPlayerControllers())
+                {
+                    if (controller != null)
+                    {
+                        controller.GetPlayerCharacter().Kill(time);
+                    }
+                }
+            }
+            catch (Exception e) 
+            {
+                Plugin.LogSource.LogError($"An exception occurred when respawning all players: {e}");
             }
         }
 
-        public static void RespawnAllPlayers()
+        private static void UpdateKill()
         {
-            foreach (var playerController in GameInstance.Instance.GetPlayerControllers())
-            {
-                playerController?.GetPlayerCharacter().Kill(0f);
-            }
-        }
-
-        public static void KillAutomatic()
-        {
-            var playerCharacters = GameInstance.Instance.GetPlayerCharacters();
-            if (playerCharacters == null) { return; }
-
-            var characters = playerCharacters.ToArray();
-            for (int i = 1; i < characters.Length; i++)
-            {
-                characters[i]?.Kill();
-            }
-        }
-
-        public static void ResetAll(string message)
-        {
-            Debug.Log(message);
-            ServerMovmentMod.ResetIt();
-            locked = false;
-            //_lobbyName = ServerMods.LobbyName;
+            RespawnAllPlayers(0);
         }
 
         private void Update()
         {
-            if (bIsOn)
+            if (bOn)
             {
-                KillAutomatic();
+                UpdateKill();
             }
         }
     }

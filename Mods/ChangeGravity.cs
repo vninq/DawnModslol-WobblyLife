@@ -5,14 +5,9 @@ using UnityEngine;
 
 namespace DawnMods.Mods;
 
-public class ChangeGravity : MonoBehaviour
+public class ChangeGravity
 {
     public static Vector3 gravity = new(0f, -19.62f, 0f);
-
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<ChangeGravity>();
-    }
 
     public static void DrawGravity()
     {

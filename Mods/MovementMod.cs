@@ -10,12 +10,6 @@ namespace DawnMods.Mods;
 
 public class MovementMod : MonoBehaviour
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<MovementMod>();
-        MovementPatches.Apply();
-    }
-
     public static bool noclipenabled = false;
 
     public static float speed = 1;
@@ -44,10 +38,10 @@ public class MovementMod : MonoBehaviour
                 MainPanel.ToggleEffect();
             }
 
-            /*if (ImGui.Checkbox("Inifnite Jump", ref infiniteJump)) 
+            if (ImGui.Checkbox("Inifnite Jump", ref infiniteJump)) 
             { 
                 MainPanel.ToggleEffect(); 
-            }*/
+            }
         }
     }
 

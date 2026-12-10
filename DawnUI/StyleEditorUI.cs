@@ -22,13 +22,6 @@ namespace DawnMods.DawnUI
         {
             var style = ImGui.GetStyle();
 
-            style.FrameRounding       = _framerounding;
-            style.Alpha               = _alpha;
-            style.DisabledAlpha       = _disabledalpha;
-            style.FrameBorderSize     = _framebordersize;
-            style.WindowRounding      = _windowrounding;
-            style.WindowBorderSize    = _windowbordersize;
-
             try
             {
                 ImGui.TextDisabled(fpsText);
@@ -85,8 +78,18 @@ namespace DawnMods.DawnUI
             UpdaterUI.DrawUpdaterContent();
 
             WindowColorsUI.DrawWindowCustumizer();
+        }
 
-            //RainbowTextMod.DrawRainbow();
+        public static void refresh()
+        {
+            var style = ImGui.GetStyle();
+
+            style.FrameRounding     = _framerounding;
+            style.Alpha             = _alpha;
+            style.DisabledAlpha     = _disabledalpha;
+            style.FrameBorderSize   = _framebordersize;
+            style.WindowRounding    = _windowrounding;
+            style.WindowBorderSize  = _windowbordersize;
         }
 
         private void Update()

@@ -6,13 +6,8 @@ using UnityEngine;
 
 namespace DawnMods.Mods;
 
-public class SmitePlayerMod : MonoBehaviour
+public class SmitePlayerMod
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<SmitePlayerMod>();
-    }
-
     public static void DrawSmitePlayer()
     {
         if (ImGui.CollapsingHeader("Smite Player"))

@@ -3,7 +3,8 @@
 A modmenu i made with imgui and an imgui bepinex injector
 its simaller to lstwoMODS but does not use IPC.
 
-NOTE: this is still WIP and is being worked. on some bugs may still exist
+NOTE: this is still WIP and is being worked on.
+some bugs may still exist
 ## Mods
 ### Movment
 - Change Player Speed
@@ -48,7 +49,7 @@ NOTE: this is still WIP and is being worked. on some bugs may still exist
 - change gravity on x,y,z
 
 ### Time Acceleration
-- Speed up or slow the gmae even pause
+- Speed up or slow the game even pause
 
 ### Player Color
 - Change the players color
@@ -68,8 +69,4 @@ NOTE: this is still WIP and is being worked. on some bugs may still exist
 2. Join The [Discord](https://discord.gg/C4jfjBmvWQ)  <s>for updates and support.</s>  uhh
 
 ## Credits
-[CLICKB4IT](https://github.com/CLICKB4IT) Misc help with code
-
-[ocornut](https://github.com/ocornut) Imgui
-
-[xiaoxiao921](https://github.com/xiaoxiao921) Imgui BepInEx injector thingy
+[CLICKB4IT](https://github.com/CLICKB4IT) misc help with code

@@ -19,7 +19,7 @@ namespace DawnMods;
 [BepInPlugin("com.vninq.DawnMods", PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
 public class Plugin : BaseUnityPlugin
 {
-    public static GameObject PluginObject = new("-DawnModslol ImGui-");
+    public static GameObject PluginObject = new("DawnModslolImGui");
 
     public const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
 
@@ -37,7 +37,7 @@ public class Plugin : BaseUnityPlugin
 
     public static ConfigEntry<bool> configEntry;
 
-    public const string version = "1.0";
+    public const string version = "1.0.2";
 
     private static string versionUrl = "https://raw.githubusercontent.com/vninq/DawnModslol-WobblyLife/master/AutoUpdater/version.json";
 
@@ -73,10 +73,9 @@ public class Plugin : BaseUnityPlugin
         PluginObject.AddComponent<MainPanel>();
         PluginObject.AddComponent<UpdaterUI>();
         PluginObject.AddComponent<SpawnerUI>();
-        PluginObject.AddComponent<PropCatalog>();
-        PluginObject.AddComponent<PropItem>();
-        //PluginObject.AddComponent<KeyGroup>();
-        //PluginObject.AddComponent<CrashGame>();
+        PluginObject.AddComponent<ThrowingMod>();
+        PluginObject.AddComponent<SetTimeMod>();
+        PluginObject.AddComponent<EmploymentMod>();
 
         var gameObject = new GameObject("DawnModsUpdater");
         DontDestroyOnLoad(gameObject);

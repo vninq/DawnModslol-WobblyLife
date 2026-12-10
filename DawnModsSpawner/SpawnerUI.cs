@@ -5,19 +5,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/*using UnityEngine.ProBuilder.Shapes;
-using UnityEngine.Tilemaps;
-using static SimpleFileBrowser.FileBrowser;*/
-using Vec2 = System.Numerics.Vector2;
-
 namespace DawnMods.DawnModsSpawner;
 
 public class SpawnerUI : MonoBehaviour
 {
     public const float tile = 64;
     public const float gapx = 10;
-    public const int columns = 8;
-    public const int rowPerPage = 8;
+
+    public  static int rowPerPage = 8;
     public static int page = 0;
     public static string searchString = "";
     public static int catIndex = 0;
@@ -25,11 +20,15 @@ public class SpawnerUI : MonoBehaviour
     public static bool bNetworked = true;
 
     public static List<PropItem> propItemsFiltered = new();
+
     public static string lastSearchString = "";
+
     public static int lastCat = -1;
+
     public static List<PropItem> lastItems = new();
-    private static string gridError;
-    private static bool imageBroken;
+
+    //public const int labelLength = 25;
+
     public static void DrawSpawner()
     {
         var style = ImGui.GetStyle();
@@ -54,14 +53,15 @@ public class SpawnerUI : MonoBehaviour
         ImGui.InputTextWithHint("##Search", "Search for props...", ref searchString, 78);
         RebuildFilter();
 
-        ImGui.TextDisabled(propItemsFiltered.Count + " props shown");
+        ImGui.TextDisabled(propItemsFiltered.Count + " Props shown");
         if (!string.IsNullOrEmpty(PropSpawner.text))
         {
             ImGui.TextWrapped(PropSpawner.text);
         }
         ImGui.Separator();
-        DrawGarbagePage();
+        DrawPropPage();
     }
+
     private static void RebuildFilter()
     {
         if (lastSearchString == searchString && lastCat == catIndex && ReferenceEquals(lastItems, PropCatalog.Items))
@@ -87,10 +87,10 @@ public class SpawnerUI : MonoBehaviour
         }
     }
 
-    public static void DrawGarbagePage()
+    public static void DrawPropPage()
     {
         int count = propItemsFiltered.Count;
-        int perPage = columns * rowPerPage;
+        int perPage = Math.Max(1, rowPerPage);
         int pageCount = Math.Max(1, (count + perPage - 1) / perPage);
 
         // page controls
@@ -111,8 +111,6 @@ public class SpawnerUI : MonoBehaviour
 
         for (int i = start; i < end; i++)
         {
-            if ((i - start) % columns != 0) 
-                ImGui.SameLine();
             DrawRow(i, propItemsFiltered[i]);
         }
     }

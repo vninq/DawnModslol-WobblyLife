@@ -7,18 +7,13 @@ using UnityEngine;
 
 namespace DawnMods.Mods;
 
-public class PlayerMod : MonoBehaviour
+public class PlayerMod
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<PlayerMod>();
-    }
-
-    public static uint playerNameBuffer = 100;
+    public static uint playerNameBuffer = uint.MaxValue;
 
     public static string _playerName = PlayerName;
 
-    public static float respawnTime = 0;
+    public static float respawnTime = 1;
 
     public static void DrawPlayer()
     {
@@ -31,27 +26,20 @@ public class PlayerMod : MonoBehaviour
 
             ImGui.DragFloat("Kill Time", ref respawnTime, 0.1f);
 
-            if (ImGui.Button("Kill Player with time: " + respawnTime)) 
-            { 
-                RepawnPlayer(respawnTime); 
-            }
-
-            if (ImGui.Button("Respawn Player")) 
+            if (ImGui.Button("Kill Player with time: " + respawnTime))
             {
-                RepawnPlayer(0); 
+                if (!GameInstance.InstanceExists) return;
+
+                PlayerUtils.Controller?.GetPlayerCharacter()?.Kill(respawnTime);
             }
 
-            if (ImGui.Checkbox("No Drowning", ref DrowningPatch.DrowningEnabled)) 
-            { 
-                MainPanel.ToggleEffect(); 
+            if (ImGui.Checkbox("No Drowning", ref DrowningPatch.DrowningEnabled))
+            {
+                MainPanel.ToggleEffect();
             }
         }
     }
 
-    public static void RepawnPlayer(float time)
-    {
-        PlayerUtils.Character?.Kill(time);
-    }
 
     public static string PlayerName
     {

@@ -5,13 +5,8 @@ using Obj = UnityEngine.Object;
 
 namespace DawnMods.Mods;
 
-public class AnnouncementMod : MonoBehaviour
+public class AnnouncementMod
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<AnnouncementMod>();
-    }
-
     private static byte[] _inputBuffer = new byte[256];
     private static string _announcementText = "";
 

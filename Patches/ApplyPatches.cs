@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using DawnMods.Mods;
+using HarmonyLib;
 
 namespace DawnMods.Patches;
 
@@ -8,5 +9,6 @@ public class ApplyPatches
     {
         new Harmony("drowningpatch").PatchAll(typeof(DrowningPatch));
         new Harmony("knockoutpatch").PatchAll(typeof(KnockoutPatch));
+        new Harmony("infinitejump").PatchAll(typeof(MovementPatches));
     }
 }

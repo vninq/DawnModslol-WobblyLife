@@ -7,13 +7,8 @@ using UnityEngine;
 
 namespace DawnMods.Mods;
 
-public class RagdollMod : MonoBehaviour
+public class RagdollMod
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<RagdollMod>();
-    }
-
     public static void DrawRagdoll()
     {
         if (ImGui.CollapsingHeader("Ragdoll"))

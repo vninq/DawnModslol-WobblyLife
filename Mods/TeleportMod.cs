@@ -11,13 +11,8 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
 
 namespace DawnMods.Mods;
 
-public class TeleportMod : MonoBehaviour
+public class TeleportMod
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<TeleportMod>();
-    }
-
     public static Vector3 coords = new();
 
     public static int sourcePlayer_Index = 0;

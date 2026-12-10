@@ -1,17 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using ImGuiNET;
-using UnityEngine;
 
 namespace DawnMods.Mods;
 
-public class ServerMovmentMod : MonoBehaviour
+public class ServerMovmentMod
 {
-    private void Awake()
-    {
-        Plugin.PluginObject.AddComponent<ServerMovmentMod>();
-    }
-
     private static float PlayerJump = 1;
     private static float PlayerMove = 1;
     private static bool Noclip = false;

@@ -51,10 +51,10 @@ public class PlayerModsUI : MonoBehaviour
 
         SmitePlayerMod.DrawSmitePlayer();
 
+        ThrowingMod.DrawThrowing();
+
        //if (ImGui.CollapsingHeader("Prop")) { CrashGame.DrawGameCrash(); }
 
-        if (ImGui.Button("Reset All")) { ResetAll("Resetting all vlaues"); }
-        if (ImGui.IsItemHovered()) { ImGui.SetTooltip("Resets all values to default (only in Player Mods)"); }
     }
 
     public static void RefreshAll()
@@ -63,25 +63,6 @@ public class PlayerModsUI : MonoBehaviour
         PlayerMod.Refresh();
         TeleportMod.Refresh();
     }
-
-    private static void ResetAll(string message)
-    {
-        Plugin.LogSource.LogInfo(message);
-
-        MovementMod.noclipenabled = false;
-        MovementMod.speed = 1;
-        MovementMod.jump = 1;
-
-        EmploymentMod.money = 0;
-        EmploymentMod.moneySpawned = 2147483647;
-
-        PlayerMod.respawnTime = 0;
-        PlayerMod._playerName = PlayerMod.PlayerName;
-
-        MovementMod.infiniteJump = false;
-        DrowningPatch.DrowningEnabled = false;
-    }
-
 
     public static void SetPlayerController(PlayerController controller)
     {
