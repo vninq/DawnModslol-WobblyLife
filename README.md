@@ -1,7 +1,7 @@
 # DawnMods
 
-A modmenu i made with imgui and an imgui bepinex injector
-its simaller to lstwoMODS but does not use IPC.
+A modmenu made with imgui and an imgui bepinex injector
+it uses the same ui framework that lstwoMODS uses does not use IPC.
 
 NOTE: this is still WIP and is being worked on.
 some bugs may still exist
@@ -32,17 +32,26 @@ some bugs may still exist
 - Teleport to a Random Position
 - Teleport to places on the map
 
+### Throwing
+- Allows you to throw
+objects with a keybind
+
 ### Employment
 - Add Money
 - Spawn Money
+- Spam Money
 - Destroy All Money
+
+### Environment
+- Change Time of day
 
 ### Server
 - Disable Drowning
 - Respawn All Players
+- Kill All Player Automatic
 
 ### Send Announcement
-- Send Annoucenments Anyone Can See
+- Send Annoucenments anyone can see
 
 ### Change Gravity
 - change gravity on x,y,z
@@ -59,11 +68,11 @@ some bugs may still exist
 ### Prop Spawner
 
 ## Installation
-1. Extract the Archive the "DawnMods" Archive folder and Drag the Dawn Mods Folder into your BepInEx/plugins
+1. Extract the "DawnMods" Archive folder and Drag the Dawn Mods Folder into your BepInEx/plugins
 2. Launch the Game And Press End
 
 ### If the Mod/Modmenu Stops Working
-#### Try the following
+#### Try;
 1. Make Sure the DawnMods.dll is in the Folder With its Dependencies
 2. Join The [Discord](https://discord.gg/C4jfjBmvWQ)  <s>for updates and support.</s>  uhh
 

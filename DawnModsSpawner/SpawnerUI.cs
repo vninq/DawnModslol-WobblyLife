@@ -27,6 +27,8 @@ public class SpawnerUI : MonoBehaviour
 
     public static List<PropItem> lastItems = new();
 
+    public static bool useSpawnSpam = true;
+
     //public const int labelLength = 25;
 
     public static void DrawSpawner()
@@ -41,6 +43,7 @@ public class SpawnerUI : MonoBehaviour
         ImGui.Text("Spawn prop at "+ (PlayerUtils.Controller != null ? PlayerUtils.Controller.GetPlayerName() : "Unknown"));
 
         ImGui.Checkbox("Network Prop", ref bNetworked);
+        //ImGui.Checkbox("Spam Spawn Selected Prop", ref useSpawnSpam);
 
         ImGui.SetNextItemWidth(225);
 
@@ -95,13 +98,18 @@ public class SpawnerUI : MonoBehaviour
 
         // page controls
         if (ImGui.Button("<<")) page -= 10;
+
         ImGui.SameLine();
         if (ImGui.Button("<")) page -= 1;
+
         ImGui.SameLine();
         ImGui.Text("Page " + (Math.Min(Math.Max(page, 0), pageCount - 1) + 1) + " / " + pageCount);
         ImGui.SameLine();
+
         if (ImGui.Button(">")) page += 1;
+
         ImGui.SameLine();
+
         if (ImGui.Button(">>")) page += 10;
 
         page = Math.Max(0, Math.Min(page, pageCount - 1));
@@ -114,6 +122,21 @@ public class SpawnerUI : MonoBehaviour
             DrawRow(i, propItemsFiltered[i]);
         }
     }
+
+    /*void Update()
+    {
+        var prop = new PropItem();
+        SpawnSpam(prop);
+    }
+
+    public static void SpawnSpam(PropItem it)
+    {
+        var item = new PropItem();
+        if (useSpawnSpam)
+        {
+            PropSpawner.SpawnInFront(item, PlayerUtils.Controller, true);
+        }
+    }*/
 
     private static void DrawRow(int index, PropItem item)
     {
@@ -138,7 +161,7 @@ public class SpawnerUI : MonoBehaviour
 
         if (clicked)
         { 
-            PropSpawner.SpawnInFront(item, PlayerUtils.GetMyPlayer(), bNetworked); 
+            PropSpawner.SpawnInFront(item, PlayerUtils.GetMyPlayer(), bNetworked);
         }
     }
 }

@@ -38,7 +38,6 @@ public class ThrowingMod : MonoBehaviour
         {
             threw = true;
             ThrowObject();
-            Plugin.LogSource.LogWarning("Update ");
         }
     }
 

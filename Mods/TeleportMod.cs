@@ -100,7 +100,7 @@ public class TeleportMod
         float randomX = UnityEngine.Random.Range(653f, -98f);
         float randomZ = UnityEngine.Random.Range(-603f, 422f);
         thepos = new Vector3(theposo.x + randomX, thepos.y + 20.25f, theposo.z + randomZ);
-       PlayerUtils.Controller.SetPosition(thepos);
+        PlayerUtils.Controller.SetPosition(thepos);
     }
 
     public static void TeleportPlayers(bool forceExit)
@@ -150,7 +150,7 @@ public class TeleportMod
 
     public static Vector3 PlayerPos
     {
-        get =>  PlayerUtils.Body?.transform.position ?? Vector3.zero;
+        get => PlayerUtils.Body?.transform.position ?? Vector3.zero;
         set => PlayerUtils.Body.transform.position = value;
     }
 

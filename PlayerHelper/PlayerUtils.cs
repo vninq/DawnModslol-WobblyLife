@@ -4,6 +4,8 @@ namespace DawnMods.PlayerHelper;
 
 public class PlayerUtils
 {
+    public static PlayerUtils Instance { get; private set; }
+
     public static PlayerController Controller { get; private set; }
 
     public static PlayerControllerEmployment Employment { get; private set; }
@@ -16,7 +18,7 @@ public class PlayerUtils
 
     public static PlayerCharacter Character { get; private set; }
 
-    public  static  CharacterCustomize CharacterCustomize { get; private set; }
+    public static CharacterCustomize CharacterCustomize { get; private set; }
 
     public static PlayerCharacterMovement CharacterMovement { get; private set; }
 

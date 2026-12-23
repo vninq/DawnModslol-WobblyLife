@@ -13,23 +13,18 @@ using UnityEngine.Networking;
 using static DawnMods.DawnModsSpawner.PropCatalog;
 using DawnMods.Mods;
 using DawnMods.Patches;
+using DawnMods.ModBased;
 
 namespace DawnMods;
 
-[BepInPlugin("com.vninq.DawnMods", PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
+[BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
 public class Plugin : BaseUnityPlugin
 {
     public static GameObject PluginObject = new("DawnModslolImGui");
 
     public const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
 
-    public static ManualLogSource LogSource 
-    { 
-        get 
-        { 
-            return Instance.Logger; 
-        } 
-    }
+    public static ManualLogSource LogSource => Instance.Logger;
 
     public static Plugin Instance { get; private set; }
 
@@ -37,7 +32,7 @@ public class Plugin : BaseUnityPlugin
 
     public static ConfigEntry<bool> configEntry;
 
-    public const string version = "1.0.2";
+    public const string version = "1.0.3";
 
     private static string versionUrl = "https://raw.githubusercontent.com/vninq/DawnModslol-WobblyLife/master/AutoUpdater/version.txt";
 
@@ -76,6 +71,8 @@ public class Plugin : BaseUnityPlugin
         PluginObject.AddComponent<ThrowingMod>();
         PluginObject.AddComponent<SetTimeMod>();
         PluginObject.AddComponent<EmploymentMod>();
+        PluginObject.AddComponent<TankAutoFireMod>();
+        PluginObject.AddComponent<MiscUI>();
 
         var gameObject = new GameObject("DawnModsUpdater");
         DontDestroyOnLoad(gameObject);

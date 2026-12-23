@@ -27,10 +27,6 @@ public class TimeAcceleration
             {
                 Pause(pauseCalc);
             }
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetTooltip("Info: Freezes the game(while still allowing Freecam to move around).");
-            }
         }
     }
 

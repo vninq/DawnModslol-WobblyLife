@@ -1,5 +1,6 @@
 ﻿using DawnMods.DawnModsSpawner;
 using DawnMods.DawnUI;
+using DawnMods.ModBased;
 using DawnMods.Mods;
 using DawnMods.PlayerHelper;
 using DearImGuiInjection;
@@ -157,11 +158,22 @@ namespace DawnMods.DawnUI
 
                         if (ImGui.BeginTabItem("Styles & Settings")) { StyleEditorUI.DrawStyle(); ImGui.EndTabItem(); }
 
-                       if (ImGui.BeginTabItem("Spawner")) { ImGui.EndTabItem(); SpawnerUI.DrawSpawner(); }
+                        if (ImGui.BeginTabItem("Spawner")) { ImGui.EndTabItem(); SpawnerUI.DrawSpawner(); }
                         
                         if (ImGui.BeginTabItem("Environment")) { ImGui.EndTabBar(); Environment.DrawEnviornment(); }
-                       // if (ImGui.BeginTabItem("Misc")) { ImGui.EndTabItem(); MiscUI.DrawMiscContent(); }
 
+                        if (ImGui.BeginTabItem("Misc")) { ImGui.EndTabItem(); MiscUI.DrawMiscContent(); }
+
+                        if (ImGui.BeginTabItem("User Mods"))
+                        {
+                            ImGui.SeparatorText($"Mods ({ModUI.m_ModUIList.Count})");
+
+                            foreach (var mod in ModUI.m_ModUIList)
+                            {
+                                mod.LoadModUI();
+                            }
+                            ImGui.EndTabItem();
+                        }
                         ImGui.EndTabBar();
                     }
 
